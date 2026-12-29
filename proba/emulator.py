@@ -32,12 +32,28 @@ check('przycisk lokalizacji',tap('Użyj mojej lokalizacji'))
 for _ in range(12): sh('emu','geo','fix','17.0385','51.1079'); time.sleep(1)
 r=wait('Najbliższa msza',40); check('lista mszy',r); shot('2_msze'); print(texts()[:22])
 if not r: tap('Zamknij'); tap('Wpisz miejscowość'); time.sleep(1); shot('2b')
-check('szczegóły',tap('inne godziny')); shot('3_kosciol'); print(texts()[:22]); check('przypomnienie',tap('Przypomnij mi')); shot('4_przypomnienie'); print(texts()[-8:]); tap('Nie teraz'); tap('Dobrze'); tap('Wróć')
+check('szczegóły',tap('inne godziny')); shot('3_kosciol'); print(texts()[:22]); check('przypomnienie',tap('Przypomnij mi')); shot('4_przypomnienie'); print(texts()[-8:]); 
+check('ustawienie budzika',tap('Ustaw budzik')); time.sleep(2); print('po budziku:',texts()[:8]); shot('4b_budzik'); al=sh('shell','dumpsys','alarm'); print('budzik w systemie:',[l.strip()[:140] for l in al.splitlines() if 'deskclock' in l.lower() and ('Alarm{' in l or 'RTC' in l)][:3])
+for _ in range(3):
+    if any('Budzik ustawiony' in t for t in texts()): tap('Dobrze'); break
+    sh('shell','am','start','-n',f'{P}/.MainActivity'); time.sleep(2)
+tap('Wróć')
 check('opcje',tap('Opcje')); shot('5_opcje'); check('duże litery',tap('Bardzo duże')); tap('Msze'); time.sleep(1); shot('6_duze'); tap('Opcje'); tap('Zwykłe'); tap('Msze')
 check('kiedy',tap('Kiedy')); shot('7_kiedy'); sh('shell','input','keyevent','4'); time.sleep(1); check('wstecz systemowe',any('Najbliższa' in t or 'msza' in t.lower() for t in texts()))
 sh('shell','settings','put','system','accelerometer_rotation','0'); sh('shell','settings','put','system','user_rotation','1'); time.sleep(3); shot('8_obrot'); check('po obrocie dalej lista',any('Gdzie' in t for t in texts())); sh('shell','settings','put','system','user_rotation','0'); time.sleep(2)
 sh('shell','am','force-stop',P); print('Ponowny start:',*[l for l in sh('shell','am','start','-W','-n',f'{P}/.MainActivity').splitlines() if 'Time' in l]); check('pamięta miejsce',wait('Najbliższa msza'))
 print([l.strip() for l in sh('shell','dumpsys','meminfo',P).splitlines() if 'TOTAL PSS' in l or 'Java Heap' in l][:3])
+sh('shell','am','force-stop',P); sh('shell','am','start','-n',f'{P}/.MainActivity'); wait('Najbliższa msza')
+for _ in range(4): sh('shell','input','swipe','500','1500','500','300','200'); time.sleep(1)
+check('telewizja',tap('Msza w telewizji')); shot('9_tv'); tap('Wróć')
 log=sh('logcat','-d','-b','crash'); check('brak awarii',P not in log and 'FATAL' not in log)
 if P in log: print(log[-3000:])
-print('RAZEM',sum(ok),'z',len(ok)); sys.exit(0)
+print('RAZEM',sum(ok),'z',len(ok))
+import glob,base64,io
+from PIL import Image
+for f in sorted(glob.glob('out/*.png')):
+    try:
+        i=Image.open(f).convert('RGB'); i.thumbnail((420,900)); b=io.BytesIO(); i.save(b,'JPEG',quality=72); d=base64.b64encode(b.getvalue()).decode()
+        for k in range(0,len(d),4000): print('IMG',f[4:-4],k//4000,d[k:k+4000])
+    except Exception as e: print('obraz',f,e)
+sys.exit(0)
