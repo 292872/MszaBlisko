@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dla ikon w kolorze tapety (Android 13 i nowsze) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51.5,22h5v5h5v5h-5v6h-5v-6h-5v-5h5z" />
+    <path
+        android:pathData="M54,39.5a20.5,20.5 0,1 1,0 41a20.5,20.5 0,1 1,0 -41z"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFF" />
+    <path
+        android:pathData="M54,60L54,48M54,60L62.5,65"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+</vector>

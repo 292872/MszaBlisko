@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zegar z krzyżem; wszystko mieści się w kole 66 dp, którego telefon nie przycina -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F2B01E"
+        android:pathData="M51.5,22h5v5h5v5h-5v6h-5v-6h-5v-5h5z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,37a23,23 0,1 1,0 46a23,23 0,1 1,0 -46z" />
+    <path
+        android:pathData="M54,60L54,46"
+        android:strokeWidth="4"
+        android:strokeColor="#12467F"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,60L63.5,65.5"
+        android:strokeWidth="5"
+        android:strokeColor="#12467F"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#F2B01E"
+        android:pathData="M54,57.2a2.8,2.8 0,1 1,0 5.6a2.8,2.8 0,1 1,0 -5.6z" />
+</vector>

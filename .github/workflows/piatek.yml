@@ -1,0 +1,38 @@
+# Co piątek pobiera godziny mszy z całej Polski i zapisuje je na osobnej gałęzi "dane".
+# Dzięki temu historia kodu na gałęzi main zostaje czysta.
+name: Aktualizacja mszy
+on:
+  schedule:
+    - cron: "17 3 * * 5" # piątek, 3:17 UTC (4:17 zimą, 5:17 latem w Polsce)
+  workflow_dispatch: # przycisk "Run workflow"
+permissions:
+  contents: write # zapis gałęzi "dane"
+  actions: write # GitHub wyłącza harmonogram po 60 dniach bez zmian; ostatni krok go odnawia
+jobs:
+  aktualizuj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: serwer
+    steps:
+      - uses: actions/checkout@v6
+      - name: Poprzedni plik (do kontroli, czy danych nagle nie ubyło)
+        run: git fetch --depth 1 origin dane && git show FETCH_HEAD:churches.json > churches.json || rm -f churches.json
+      - name: Pobierz msze
+        run: python3 aktualizuj.py
+      - name: Zapisz na gałęzi dane
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/dane && cp churches.json /tmp/dane && cd /tmp/dane
+          git init -q -b dane
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add churches.json
+          git commit -q -m "Msze, stan na $(date +%F)"
+          git push -q --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dane
+      - name: Utrzymaj harmonogram
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable piatek.yml --repo "$GITHUB_REPOSITORY"

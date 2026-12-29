@@ -1,0 +1,763 @@
+{
+ "opis": "Godziny zebrane ze stron parafii. Uzupełniają kościoły, które w OpenStreetMap ich nie mają.",
+ "churches": [
+  {
+   "id": "p-1",
+   "name": "Archikatedra św. Jana Chrzciciela",
+   "address": "pl. Katedralny 18, Wrocław",
+   "lat": 51.11419,
+   "lng": 17.04594,
+   "source": "https://katedra.wroclaw.pl/parafia-katedralna/",
+   "verifiedOn": "2026-12-27",
+   "masses": [
+    {
+     "time": "06:30",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "time": "08:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "time": "09:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "time": "18:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "time": "08:00",
+     "days": [
+      6
+     ]
+    },
+    {
+     "time": "09:00",
+     "days": [
+      6
+     ]
+    },
+    {
+     "time": "18:00",
+     "days": [
+      6
+     ],
+     "note": "Msza niedzielna (sobota wieczór)"
+    },
+    {
+     "time": "07:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "08:30",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "10:00",
+     "days": [
+      7
+     ],
+     "note": "Z udziałem dzieci"
+    },
+    {
+     "time": "11:30",
+     "days": [
+      7
+     ],
+     "note": "Suma"
+    },
+    {
+     "time": "13:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "18:00",
+     "days": [
+      7
+     ]
+    }
+   ],
+   "phone": "71 322 25 74",
+   "website": "https://katedra.wroclaw.pl"
+  },
+  {
+   "id": "p-2",
+   "name": "Bazylika św. Elżbiety (garnizonowa)",
+   "address": "ul. św. Elżbiety 1/2, Wrocław",
+   "lat": 51.11169,
+   "lng": 17.02994,
+   "source": "https://weekdaymasses.org.uk/en/area/wroc0142aw/churches",
+   "verifiedOn": "2025-04-17",
+   "masses": [
+    {
+     "time": "07:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "time": "18:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "time": "08:00",
+     "days": [
+      6
+     ]
+    },
+    {
+     "time": "18:00",
+     "days": [
+      6
+     ],
+     "note": "Msza niedzielna (sobota wieczór)"
+    },
+    {
+     "time": "08:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "10:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "12:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "18:00",
+     "days": [
+      7
+     ]
+    }
+   ],
+   "phone": "71 343 16 38",
+   "website": "http://www.elzbieta.archidiecezja.wroc.pl"
+  },
+  {
+   "id": "p-3",
+   "name": "Kościół św. Wojciecha (dominikanie)",
+   "address": "pl. Dominikański 2, Wrocław",
+   "lat": 51.10944,
+   "lng": 17.03894,
+   "source": "https://wroclaw.dominikanie.pl/msze-swiete/",
+   "verifiedOn": "2026-12-27",
+   "masses": [
+    {
+     "time": "07:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "09:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "12:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "17:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "19:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "09:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "10:30",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "12:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "16:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "17:00",
+     "days": [
+      7
+     ],
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "time": "18:30",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "20:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "21:30",
+     "days": [
+      7
+     ]
+    }
+   ],
+   "website": "https://wroclaw.dominikanie.pl"
+  },
+  {
+   "id": "p-4",
+   "name": "Kościół św. Klemensa Dworzaka (jezuici)",
+   "address": "al. Pracy 26, Wrocław",
+   "lat": 51.09306,
+   "lng": 16.98706,
+   "source": "https://dworzak.jezuici.pl/msze-swiete-i-nabozenstwa/",
+   "verifiedOn": "2026-12-27",
+   "masses": [
+    {
+     "time": "06:30",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "08:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "18:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "19:30",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "time": "07:30",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "09:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "10:30",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "12:00",
+     "days": [
+      7
+     ],
+     "note": "Z udziałem dzieci"
+    },
+    {
+     "time": "16:00",
+     "days": [
+      7
+     ],
+     "note": "Cicha"
+    },
+    {
+     "time": "18:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "20:00",
+     "days": [
+      7
+     ],
+     "note": "Z zespołem Clemensianum"
+    }
+   ],
+   "website": "https://dworzak.jezuici.pl"
+  },
+  {
+   "id": "p-5",
+   "name": "Kościół św. Antoniego (franciszkanie)",
+   "address": "al. Kasprowicza 26, Wrocław",
+   "lat": 51.13669,
+   "lng": 17.04144,
+   "source": "https://swantoni.org/msze-swiete/",
+   "verifiedOn": "2026-12-27",
+   "masses": [
+    {
+     "time": "06:30",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "09:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "18:30",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "06:00",
+     "days": [
+      7
+     ],
+     "note": "Recytowana"
+    },
+    {
+     "time": "07:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "09:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "10:30",
+     "days": [
+      7
+     ],
+     "note": "Suma"
+    },
+    {
+     "time": "12:00",
+     "days": [
+      7
+     ],
+     "note": "Dla rodzin z dziećmi"
+    },
+    {
+     "time": "13:30",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "17:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "19:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "20:10",
+     "days": [
+      7
+     ],
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12
+     ],
+     "note": "Dla studentów"
+    }
+   ],
+   "phone": "71 327 34 23",
+   "website": "https://swantoni.org"
+  },
+  {
+   "id": "p-6",
+   "name": "Kościół św. Franciszka z Asyżu",
+   "address": "ul. Borowska 174, Wrocław",
+   "lat": 51.07944,
+   "lng": 17.03481,
+   "source": "https://franciszek.archidiecezja.wroc.pl/msze-swiete-i-nabozenstwa/",
+   "verifiedOn": "2026-12-27",
+   "masses": [
+    {
+     "time": "18:30",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "time": "06:30",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "08:30",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "18:30",
+     "days": [
+      6
+     ],
+     "note": "Msza niedzielna (sobota wieczór)"
+    },
+    {
+     "time": "07:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "08:30",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "10:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "11:30",
+     "days": [
+      7
+     ],
+     "note": "Z udziałem dzieci"
+    },
+    {
+     "time": "13:00",
+     "days": [
+      7
+     ],
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12
+     ],
+     "note": "Suma"
+    },
+    {
+     "time": "18:30",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "20:00",
+     "days": [
+      7
+     ]
+    }
+   ],
+   "phone": "601 174 013",
+   "website": "https://franciszek.archidiecezja.wroc.pl"
+  },
+  {
+   "id": "p-7",
+   "name": "Kościół św. Wawrzyńca (klaretyni)",
+   "address": "ul. Bujwida 51, Wrocław",
+   "lat": 51.11831,
+   "lng": 17.06831,
+   "source": "http://www.archidiecezja.wroc.pl/parafie/sw-wawrzynca,edfd1aee-5fdb-415d-b0c0-eb6c858e14c1",
+   "verifiedOn": "2026-12-27",
+   "masses": [
+    {
+     "time": "06:30",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "18:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "time": "19:00",
+     "days": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "note": "Kościół dolny (akademicki)"
+    },
+    {
+     "time": "07:00",
+     "days": [
+      2,
+      3
+     ],
+     "note": "Kościół dolny (akademicki)"
+    },
+    {
+     "time": "20:00",
+     "days": [
+      4
+     ],
+     "note": "Kościół dolny (akademicki)"
+    },
+    {
+     "time": "07:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "09:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "10:30",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "11:00",
+     "days": [
+      7
+     ],
+     "note": "Kościół dolny (akademicki)"
+    },
+    {
+     "time": "12:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "18:00",
+     "days": [
+      7
+     ]
+    },
+    {
+     "time": "20:00",
+     "days": [
+      7
+     ],
+     "note": "Kościół dolny (akademicki)"
+    }
+   ],
+   "phone": "71 328 06 61",
+   "website": "https://wawrzyniec.klaretyni.pl"
+  }
+ ]
+}
