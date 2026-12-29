@@ -18,8 +18,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v5
-      - run: ./gradlew testDebugUnitTest assembleDebug --console=plain
+      - run: ./gradlew testDebugUnitTest assembleRelease --console=plain
       - uses: actions/upload-artifact@v6
         with:
           name: MszaBlisko-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/release/*.apk

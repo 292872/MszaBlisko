@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -58,6 +59,14 @@ class AppModelTest {
         platform.location = LocationResult.Denied
         model.useMyLocation()
         assertEquals(Action.ENTER_PLACE, model.message?.action)
+    }
+
+    @Test
+    fun `położenie poza Polską daje komunikat i nie zmienia miejsca`() {
+        platform.location = LocationResult.Found(GeoPoint(37.42, -122.08))
+        model.useMyLocation()
+        assertEquals("Jesteś poza Polską", model.message?.title)
+        assertNull(model.place)
     }
 
     @Test
