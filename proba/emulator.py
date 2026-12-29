@@ -38,11 +38,12 @@ for _ in range(3):
     if any('Budzik ustawiony' in t for t in texts()): tap('Dobrze'); break
     sh('shell','am','start','-n',f'{P}/.MainActivity'); time.sleep(2)
 tap('Wróć')
-check('opcje',tap('Opcje')); shot('5_opcje'); check('duże litery',tap('Bardzo duże')); tap('Msze'); time.sleep(1); shot('6_duze'); tap('Opcje'); tap('Zwykłe'); tap('Msze')
+check('opcje',tap('Opcje')); shot('5_opcje'); check('duże litery',tap('Bardzo duże')); tap('Msze'); time.sleep(1); shot('6_duze'); print('ramka 17:00',[b for t,b in nodes() if t.strip()=='17:00']); tap('Opcje'); tap('Zwykłe'); tap('Msze')
 check('kiedy',tap('Kiedy')); shot('7_kiedy'); sh('shell','input','keyevent','4'); time.sleep(1); check('wstecz systemowe',any('Najbliższa' in t or 'msza' in t.lower() for t in texts()))
 sh('shell','settings','put','system','accelerometer_rotation','0'); sh('shell','settings','put','system','user_rotation','1'); time.sleep(3); shot('8_obrot'); check('po obrocie dalej lista',any('Gdzie' in t for t in texts())); sh('shell','settings','put','system','user_rotation','0'); time.sleep(2)
 sh('shell','am','force-stop',P); print('Ponowny start:',*[l for l in sh('shell','am','start','-W','-n',f'{P}/.MainActivity').splitlines() if 'Time' in l]); check('pamięta miejsce',wait('Najbliższa msza'))
 print([l.strip() for l in sh('shell','dumpsys','meminfo',P).splitlines() if 'TOTAL PSS' in l or 'Java Heap' in l][:3])
+sh('shell','settings','put','system','font_scale','1.3'); time.sleep(3); shot('91_system13'); tap('Opcje'); tap('Bardzo duże'); tap('Msze'); time.sleep(1); shot('92_system13_duze'); tap('Opcje'); tap('Zwykłe'); tap('Msze'); sh('shell','settings','put','system','font_scale','1.0'); time.sleep(2)
 sh('shell','am','force-stop',P); sh('shell','am','start','-n',f'{P}/.MainActivity'); wait('Najbliższa msza')
 for _ in range(4): sh('shell','input','swipe','500','1500','500','300','200'); time.sleep(1)
 check('telewizja',tap('Msza w telewizji')); shot('9_tv'); tap('Wróć')
