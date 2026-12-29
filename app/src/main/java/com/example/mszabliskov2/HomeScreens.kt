@@ -6,13 +6,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -234,30 +232,38 @@ private fun SearchHeader(model: AppModel) = Column(
         .padding(12.dp),
     verticalArrangement = Arrangement.spacedBy(10.dp)
 ) {
-    val whereField: @Composable (Modifier) -> Unit = { modifier ->
-        HeaderField("Gdzie", model.place?.label.orEmpty(), AppIcons.Pin, { model.open(Screen.Where) }, modifier)
-    }
-    val whenField: @Composable (Modifier) -> Unit = { modifier ->
-        HeaderField("Kiedy", choiceText(model.choice, model.today()), AppIcons.Clock, { model.open(Screen.When) }, modifier)
-    }
-    if (room < 285f) {
-        whereField(Modifier.fillMaxWidth())
-        whenField(Modifier.fillMaxWidth())
-    } else {
-        Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            whereField(Modifier.weight(1f).fillMaxHeight())
-            whenField(Modifier.weight(1f).fillMaxHeight())
-        }
-    }
+    HeaderField("Gdzie", model.place?.label.orEmpty(), AppIcons.Pin, { model.open(Screen.Where) }, Modifier.fillMaxWidth())
+    WhenButtons(model)
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         listOf(Triple("Pieszo", AppIcons.Walk, Travel.WALK), Triple("Autem", AppIcons.Car, Travel.CAR)).forEach { (text, icon, travel) ->
-            TravelButton(text, icon, model.profile.travel == travel, Modifier.weight(1f)) { model.setTravel(travel) }
+            HeaderButton(text, model.profile.travel == travel, Modifier.weight(1f), icon) { model.setTravel(travel) }
         }
     }
 }
 
+/** Najczęstsze wybory jednym dotknięciem; reszta dni i godzin jest pod trzecim przyciskiem. */
 @Composable
-private fun TravelButton(text: String, icon: ImageVector, isSelected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun WhenButtons(model: AppModel) {
+    val today = model.today()
+    val sunday = WhenChoice.Day(nextSunday(today))
+    val isOther = model.choice != WhenChoice.Now && model.choice != sunday
+    TileGrid(listOf(WhenChoice.Now, sunday, null), columns = if (room < 285f) 2 else 3) { choice, modifier ->
+        if (choice == null) {
+            HeaderButton(if (isOther) choiceText(model.choice, today) else "Inny dzień", isOther, modifier) { model.open(Screen.When) }
+        } else {
+            HeaderButton(choiceText(choice, today), model.choice == choice, modifier) { model.chooseWhen(choice) }
+        }
+    }
+}
+
+/** Dzisiaj, jeśli jest niedziela. */
+private fun nextSunday(today: LocalDate): LocalDate =
+    today.plusDays((DayOfWeek.SUNDAY.value - today.dayOfWeek.value).toLong())
+
+@Composable
+private fun HeaderButton(
+    text: String, isSelected: Boolean, modifier: Modifier, icon: ImageVector? = null, onClick: () -> Unit
+) {
     val shape = RoundedCornerShape(16.dp)
     val color = if (isSelected) palette.onPicked else palette.onFrame
     Row(
@@ -272,10 +278,10 @@ private fun TravelButton(text: String, icon: ImageVector, isSelected: Boolean, m
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
     ) {
-        if (isSelected || room > 230f) {
+        if (icon != null && (isSelected || room > 230f)) {
             Icon(if (isSelected) AppIcons.Check else icon, contentDescription = null, tint = color, modifier = Modifier.size(26.dp))
         }
-        Label(text, style = fonts.button, color = color)
+        Label(text, style = fonts.button, color = color, align = TextAlign.Center)
     }
 }
 
@@ -366,8 +372,9 @@ private fun FirstMass(model: AppModel, data: HomeData, plan: Plan) = InfoCard {
     LeaveStrip(plan, data.profile.travel, isNow)
     MassNotes(plan.church, plan.start.toLocalDate(), plan.mass, today)
     BigButton("Prowadź mnie", { model.navigate(plan.church) }, icon = if (data.profile.travel == Travel.CAR) AppIcons.Car else AppIcons.Walk)
+    BigButton("Przypomnij mi", { model.askReminder(plan) }, icon = AppIcons.Bell, filled = false)
     BigButton(
-        if (plan.church.phone.isBlank()) "Budzik i inne godziny" else "Budzik, telefon, inne godziny",
+        if (plan.church.phone.isBlank()) "Inne godziny" else "Telefon i inne godziny",
         { model.openPlan(plan) }, filled = false
     )
 }
@@ -499,9 +506,8 @@ private fun LazyListScope.more(model: AppModel, data: HomeData) {
 @Composable
 private fun WhenScreen(model: AppModel) {
     val today = model.today()
-    val sunday = today.plusDays(((DayOfWeek.SUNDAY.value - today.dayOfWeek.value + 7) % 7).toLong())
     var showAll by remember { mutableStateOf(false) }
-    val quick = listOf(today, today.plusDays(1), sunday).distinct().sorted()
+    val quick = listOf(today, today.plusDays(1), nextSunday(today)).distinct().sorted()
     val chosen = (model.choice as? WhenChoice.Day)?.date
     val all = (0L..14L).map { today.plusDays(it) }
 

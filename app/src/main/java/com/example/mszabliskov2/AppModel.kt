@@ -240,6 +240,11 @@ class AppModel(
                 is LocationResult.Found -> {
                     locatedAt = clock()
                     scope.launch {
+                        val isAbroad = withContext(worker) { index?.near(result.point, MAX_RADIUS_KM, 1)?.isEmpty() == true }
+                        if (isAbroad && !quiet) {
+                            message = ABROAD
+                            return@launch
+                        }
                         val name = withContext(worker) { places.nameFor(result.point) }
                         usePlace(Place(name ?: "Moja okolica", result.point, isMine = true), closeScreen = !quiet)
                     }
@@ -644,6 +649,11 @@ class AppModel(
         private const val KEY_FAVOURITES = "favourites"
         private const val KEY_MY_VOTES = "myVotes"
 
+        private val ABROAD = Message(
+            "Jesteś poza Polską",
+            "Aplikacja zna tylko polskie kościoły. Wpisz miejscowość, w której szukasz mszy.",
+            Action.ENTER_PLACE
+        )
         private val NO_APP = Message("Nie udało się otworzyć", "W tym telefonie brakuje potrzebnej aplikacji.")
     }
 }

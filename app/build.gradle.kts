@@ -25,6 +25,16 @@ android {
     buildFeatures {
         compose = true
     }
+
+    buildTypes {
+        // Wersja na telefon: R8 usuwa nieużywany kod, więc aplikacja jest mniejsza i szybsza
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
 }
 
 kotlin {
