@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.mszabliskov2"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.mszabliskov2"
