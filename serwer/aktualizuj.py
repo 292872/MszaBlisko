@@ -16,7 +16,8 @@ import urllib.request
 OUT = "churches.json"
 SEED = "parafie_reczne.json"
 BROADCASTS = "transmisje.json"
-SERVER = "https://overpass-api.de/api/interpreter"
+# Publiczne serwery z danymi OpenStreetMap; gdy pierwszy nie odpowiada, pytamy następny
+SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 QUERY = """[out:json][timeout:300];
 area["ISO3166-1"="PL"][admin_level=2]->.pl;
 nwr["amenity"="place_of_worship"]["religion"="christian"](area.pl);
@@ -270,19 +271,20 @@ def build(elements, seed, previous_count):
 def download():
     data = urllib.parse.urlencode({"data": QUERY}).encode()
     contact = os.environ.get("GITHUB_REPOSITORY", "lokalnie")
-    for attempt in range(4):
-        try:
-            request = urllib.request.Request(SERVER, data, {"User-Agent": f"MszaBlisko/2.0 (github.com/{contact})"})
-            with urllib.request.urlopen(request, timeout=360) as response:
-                result = json.load(response)
-            if "remark" in result:
-                raise RuntimeError(result["remark"])
-            return result["elements"]
-        except Exception as error:  # noqa: BLE001 - serwer bywa zajęty, próbujemy ponownie
-            print("Próba", attempt + 1, "nieudana:", error, file=sys.stderr)
-            if attempt == 3:
-                raise
-            time.sleep(60 * (attempt + 1))
+    for attempt in range(1, 5):
+        for server in SERVERS:
+            try:
+                request = urllib.request.Request(server, data, {"User-Agent": f"MszaBlisko/2.0 (github.com/{contact})"})
+                with urllib.request.urlopen(request, timeout=360) as response:
+                    result = json.load(response)
+                if "remark" in result:
+                    raise RuntimeError(result["remark"])
+                print("Dane z serwera", server, "| obiektów:", len(result["elements"]))
+                return result["elements"]
+            except Exception as error:  # noqa: BLE001 - serwer bywa zajęty, próbujemy dalej
+                print(f"Próba {attempt}, {server}: {error}", file=sys.stderr)
+        time.sleep(60 * attempt)
+    raise SystemExit("Żaden serwer nie odpowiedział. Zostają dane z poprzedniego tygodnia.")
 
 
 def read(path):
@@ -296,7 +298,12 @@ def main():
     text = to_text(churches, read(BROADCASTS), datetime.date.today().isoformat())
     with open(OUT, "w", encoding="utf-8") as file:
         file.write(text)
-    print("Kościoły:", len(churches), "| z godzinami mszy:", sum(1 for c in churches if c["masses"]))
+    print(
+        "Kościoły:", len(churches),
+        "| z godzinami mszy:", sum(1 for c in churches if c["masses"]),
+        "| z telefonem:", sum(1 for c in churches if c.get("phone")),
+        "| plik:", len(text.encode()) // 1024, "KB",
+    )
 
 
 if __name__ == "__main__":
