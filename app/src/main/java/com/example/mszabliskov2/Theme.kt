@@ -19,7 +19,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlin.math.max
 import kotlin.math.min
 
@@ -113,10 +112,7 @@ val palette: Palette
  * Zwykły tekst rośnie w pełni razem z ustawieniem telefonu, a duże napisy wolniej, żeby mieściły się na ekranie.
  */
 @Immutable
-class TypeSet(fontScale: Float) {
-    private val extra = fontScale - 1f
-    private val base = fontScale
-
+class TypeSet(private val density: Density) {
     val hero = style(68f, 1.06f, FontWeight.Bold, growth = 0.3f)
     val title = style(27f, 1.22f, FontWeight.Bold, growth = 0.5f)
     val time = style(29f, 1.18f, FontWeight.Bold, growth = 0.5f)
@@ -126,12 +122,15 @@ class TypeSet(fontScale: Float) {
     val small = style(17f, 1.35f, FontWeight.Normal, growth = 1f)
 
     private fun style(size: Float, line: Float, weight: FontWeight, growth: Float): TextStyle {
-        val fitted = size * (1f + extra * growth) / base
-        return TextStyle(fontSize = fitted.sp, lineHeight = (fitted * line).sp, fontWeight = weight)
+        val wanted = size * (1f + (density.fontScale - 1f) * growth)
+        // Android sam pomniejsza duże napisy przy powiększonych literach; toSp() to wyrównuje
+        return with(density) {
+            TextStyle(fontSize = wanted.dp.toSp(), lineHeight = (wanted * line).dp.toSp(), fontWeight = weight)
+        }
     }
 }
 
-private val LocalType = staticCompositionLocalOf { TypeSet(1f) }
+private val LocalType = staticCompositionLocalOf { TypeSet(Density(1f)) }
 
 val fonts: TypeSet
     @Composable get() = LocalType.current
@@ -162,15 +161,16 @@ fun MszaTheme(colors: Colors, textSize: TextSize, content: @Composable () -> Uni
         )
     }
     // Wielkość z aplikacji mnoży się przez wielkość ustawioną w telefonie, ale z rozsądnym limitem
-    val density = LocalDensity.current
-    val fontScale = max(density.fontScale, min(density.fontScale * textSize.scale, 2f))
-    val types = remember(fontScale) { TypeSet(fontScale) }
+    val system = LocalDensity.current
+    val fontScale = max(system.fontScale, min(system.fontScale * textSize.scale, 2f))
+    val density = remember(system.density, fontScale) { Density(system.density, fontScale) }
+    val types = remember(density) { TypeSet(density) }
     BoxWithConstraints {
         CompositionLocalProvider(
             LocalPalette provides p,
             LocalType provides types,
             LocalRoom provides maxWidth.value / fontScale,
-            LocalDensity provides Density(density.density, fontScale)
+            LocalDensity provides density
         ) {
             MaterialTheme(colorScheme = scheme, content = content)
         }
