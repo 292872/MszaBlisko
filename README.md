@@ -1,6 +1,6 @@
 # MszaBlisko
 
-Aplikacja na Androida, która pokazuje najbliższą mszę na daną godzinę i dane miejsce i podpowiada, o której wyjść z domu. Kotlin, Jetpack Compose, bez zewnętrznych bibliotek poza AndroidX.
+Aplikacja na Androida, która pokazuje najbliższą mszę na daną godzinę i dane miejsce i podpowiada, o której wyjść z domu. Kotlin, Jetpack Compose i korutyny, bez innych bibliotek.
 
 - 19 tys. kościołów z całej Polski, dane odświeżane co piątek
 - szukanie po lokalizacji, miejscowości albo adresie, pieszo lub samochodem
